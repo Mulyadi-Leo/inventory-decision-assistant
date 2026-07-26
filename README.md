@@ -1,16 +1,16 @@
 # Inventory Decision Assistant
 
-> AI-powered inventory monitoring system that detects stock anomalies and delivers actionable reorder or stop-order recommendations to managers via Telegram — with approval workflow and auto-logging.
+> AI-powered inventory monitoring system that detects stock anomalies and delivers actionable reorder or stop order recommendations to managers via Telegram with approval workflow and auto-logging.
 
 ---
 
 ## The Problem
 
-Most operations teams already have inventory data — but no system that automatically detects when to reorder, which vendors to contact, and who needs to approve it. Everything is reactive and manual.
+Most operations teams already have inventory data but no system that automatically detects when to reorder, which vendors to contact, and who needs to approve it. Everything is reactive and manual.
 
 > *"Forecasts don't improve business performance. Decisions do."*
 
-This project bridges that gap: from raw stock data to a decision-ready recommendation, waiting for human approval — not just another report.
+This project bridges that gap: from raw stock data to a decision ready recommendation, waiting for human approval not just another report.
 
 ---
 
