@@ -1,0 +1,2532 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "342713f7-1f35-43ec-854d-c0a728e08bf1",
+              "leftValue": "={{ $json['stokSaatIni']}}",
+              "rightValue": "={{ $json['minimumStok'] }}",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        928,
+        448
+      ],
+      "id": "4a33d055-6d2b-42a9-bd16-b1ab7d9a8b9e",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "chatId": "8162210700",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1728,
+        352
+      ],
+      "id": "23e5c128-97b3-47eb-a65f-5aab9600e100",
+      "name": "Send a text message1",
+      "webhookId": "5ad43d85-7ce6-462e-a877-be2b37e2e80f",
+      "credentials": {
+        "telegramApi": {
+          "id": "ekmXeHh94l0XwcOZ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f3859430-78ca-4293-bb65-6515df843fd3",
+              "leftValue": "={{ $json['stokSaatIni'] }}",
+              "rightValue": "={{ $json['maksimumStok'] }}",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1152,
+        640
+      ],
+      "id": "1170823f-c077-4b8c-b98a-c7f28e64b159",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "chatId": "8162210700",
+        "text": "={{ $json.pesan }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1952,
+        736
+      ],
+      "id": "be09169c-b30b-4364-9e3a-4a86156dd400",
+      "name": "Send a text message2",
+      "webhookId": "491cb721-4788-41e2-a4b5-a61bbff408ca",
+      "credentials": {
+        "telegramApi": {
+          "id": "ekmXeHh94l0XwcOZ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -192,
+        640
+      ],
+      "id": "4101f312-813e-4669-abe6-2463272047d2",
+      "name": "Telegram Trigger",
+      "webhookId": "b1bd3840-2346-4c86-a406-b6b9eb268f6a",
+      "credentials": {
+        "telegramApi": {
+          "id": "ekmXeHh94l0XwcOZ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "474240f5-8c17-4f46-a35d-e556c23fa036",
+              "leftValue": "={{ $json.message.text.toLowerCase() }}",
+              "rightValue": "update",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        32,
+        544
+      ],
+      "id": "75481e88-4df0-406e-ab84-2b999baa9fe3",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1281844210,
+          "mode": "list",
+          "cachedResultName": "Vendor Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=1281844210"
+        },
+        "combineFilters": "OR",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        256,
+        640
+      ],
+      "id": "61a1ec85-aafb-4931-b016-9e8b30f5a47b",
+      "name": "baca vendor",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1471234565,
+          "mode": "list",
+          "cachedResultName": "Inventory",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=1471234565"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        256,
+        352
+      ],
+      "id": "276f2d67-79ab-4617-a248-6e42debf1565",
+      "name": "baca inventory",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Kamu adalah asisten manajemen inventori.\nJawab HANYA dengan pesan notifikasi sesuai format di bawah.\nJangan tambahkan penjelasan, perhitungan, atau kalimat lain apapun di luar format.\n\nBerikut daftar item yang perlu direorder:\n{{ $json.items.map((i, idx) => `${idx+1}. Item: ${i.item} | Stok: ${i.stokSaatIni} | Min: ${i.minimumStok} | Maks: ${i.maksimumStok} | Reorder: ${Math.round(i.maksimumStok * 0.8)} unit | Vendor: ${i.vendors.map(v => `${v.nama} (${v.pic} - ${v.hp})`).join(', ')}`).join('\\n') }}\n\nPENTING: Output HANYA berisi teks ini (didalam tanda petik (\"\")), tidak lebih:\n\n\"⚠️ STOK RENDAH TERDETEKSI\n\n[ulangi blok ini untuk setiap item:]\nItem         : [nama item]\nStok saat ini : [angka] unit\nMinimum stok  : [angka] unit\nReorder qty   : [angka] unit\nVendor:\n   [nomor]. [Nama Vendor] — [Nama PIC] — [No HP]\n\nKetik APPROVE untuk setujui semua atau REJECT untuk batalkan\"",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1376,
+        144
+      ],
+      "id": "879673b4-f42b-49b4-afbc-43b1b0507ed4",
+      "name": "Basic LLM Chain",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1456,
+        368
+      ],
+      "id": "37078786-5d3c-4cf2-b7ac-e9ede9f9fed4",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "sBjgzJrAwQQEL5ND",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "fieldsToMatchString": "['Kategori Supply']",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        480,
+        448
+      ],
+      "id": "75f76ed8-6985-40e8-9cf6-1b3ffa17c39b",
+      "name": "Merge"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -192,
+        448
+      ],
+      "id": "c52ec2fc-ce49-4951-b4b9-36667ea68c31",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nconst grouped = {};\n\nitems.forEach(item => {\n  const namaItem = item.json['Item / Bahan'];\n  \n  if (!grouped[namaItem]) {\n    grouped[namaItem] = {\n      no: item.json['No'],\n      item: item.json['Item / Bahan'],\n      stokSaatIni: item.json['Stok Saat Ini'],\n      minimumStok: item.json['Minimum Stok'],\n      maksimumStok: item.json['Maksimum Stok'],\n      kategori: item.json['Kategori Supply'],\n      status: item.json['Status'],\n      vendors: []\n    };\n  }\n  \n  const namaVendor = item.json['Nama Vendor'];\n  if (namaVendor) {\n    const sudahAda = grouped[namaItem].vendors\n      .some(v => v.nama === namaVendor);\n    \n    if (!sudahAda) {\n      grouped[namaItem].vendors.push({\n        nama: namaVendor,\n        pic: item.json['Nama PIC'],\n        hp: item.json['No. HP / WA'],\n        catatan: item.json['Catatan']\n      });\n    }\n  }\n});\n\nreturn Object.values(grouped).map(item => ({ json: item }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        704,
+        448
+      ],
+      "id": "c9cdf0d0-3a27-41c7-8690-cfb7c3604eb8",
+      "name": "code"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "items",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1152,
+        256
+      ],
+      "id": "93b40f11-9fb0-4348-b7c5-814f08ee826d",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        640
+      ],
+      "id": "4e121df6-7ce0-4153-8d4f-987e210616ac",
+      "name": "Aggregate1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json;\n\n// Coba ambil items dari berbagai kemungkinan struktur\nconst items = input.items || input.data || $input.all().map(i => i.json);\n\nconst pesan = `🔴 OVERSTOCK TERDETEKSI\\n\\n` +\n  items.map((i) => \n    `Item          : ${i.item}\\n` +\n    `Stok saat ini : ${i.stokSaatIni} unit\\n` +\n    `Maksimum stok : ${i.maksimumStok} unit\\n` +\n    `Kelebihan     : ${i.stokSaatIni - i.maksimumStok} unit\\n` +\n    `─────────────────────`\n  ).join('\\n\\n') +\n  `\\n\\n⛔ Rekomendasi: TAHAN pembelian sementara\\n\\nKetik CONFIRM untuk konfirmasi`;\n\nreturn [{ json: { pesan } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1728,
+        736
+      ],
+      "id": "299e6f65-f849-49b8-8847-c7e2ae28d6c5",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "9d5d24a7-b04e-458d-9b2b-eb17d14a5aee",
+              "leftValue": "={{ $json.message.text.toUpperCase() }}",
+              "rightValue": "APPROVE",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        256,
+        1312
+      ],
+      "id": "6e4ab068-7a79-4f1b-b78e-8d56507238f6",
+      "name": "If3"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $('Aggregate').first().json.items;\n\nreturn items.map((item) => {\n  const vendorList = item.vendors\n    .map(v => `${v.nama} (${v.hp})`)\n    .join(', ');\n\n  return {\n    json: {\n      tanggal: new Date().toISOString().split('T')[0],\n      item: item.item,\n      tipe: 'Reorder',\n      qtyReorder: Math.round(item.maksimumStok * 0.8),\n      vendor: vendorList,\n      status: 'Approved',\n      approvedBy: 'Manager'\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1728,
+        160
+      ],
+      "id": "e44b17a8-673b-4002-ade7-2c7c42a6d6f9",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1528431978,
+          "mode": "list",
+          "cachedResultName": "Pending Order",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=1528431978"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        480,
+        928
+      ],
+      "id": "0a8d920b-eb5a-495c-a85b-86828a1039fe",
+      "name": "baca Pending Order",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 385856500,
+          "mode": "list",
+          "cachedResultName": "PO Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=385856500"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Tanggal": "={{ $json.Tanggal }}",
+            "Item / Bahan": "={{ $json.Item }}",
+            "Qty Reorder": "={{ $json['Qty Reorder'] }}",
+            "Vendor": "={{ $json.Vendor }}",
+            "Status": "Approved",
+            "Approved By": "Manager",
+            "Tipe": "Reorder"
+          },
+          "matchingColumns": [
+            "PURCHASE ORDER LOG"
+          ],
+          "schema": [
+            {
+              "id": "No",
+              "displayName": "No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Tanggal",
+              "displayName": "Tanggal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Item / Bahan",
+              "displayName": "Item / Bahan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tipe",
+              "displayName": "Tipe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Qty Reorder",
+              "displayName": "Qty Reorder",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Vendor",
+              "displayName": "Vendor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Approved By",
+              "displayName": "Approved By",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        704,
+        928
+      ],
+      "id": "bb331c01-860a-474d-854d-23e5936719cf",
+      "name": "PO Log",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "8162210700",
+        "text": "=✅ REORDER DISETUJUI \n\nPermintaan reorder berikut telah dicatat di PO Log:\n\n{{ $('PO Log').all().map((item, idx) => \n`${idx+1}. ${item.json['Item / Bahan'] || item.json['Item'] || item.json['item']} — ${item.json['Qty Reorder'] || item.json['qtyReorder']} unit\\n   Vendor: ${item.json['Vendor'] || item.json['vendor']}`\n).join('\\n\\n') }}  \n\nTanggal: {{ new Date().toISOString().split('T')[0] }} \nApproved by: Manager  \nSilakan hubungi vendor yang tertera.",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1952,
+        1024
+      ],
+      "id": "c167b4fa-f518-4daa-9c40-429887087a27",
+      "name": "Send a text message",
+      "webhookId": "46a15686-891e-4102-b0de-820543939619",
+      "executeOnce": true,
+      "credentials": {
+        "telegramApi": {
+          "id": "ekmXeHh94l0XwcOZ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 385856500,
+          "mode": "list",
+          "cachedResultName": "PO Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=385856500"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1152,
+        1024
+      ],
+      "id": "2197f94f-d5f1-4ac3-8f7c-93dda60afe28",
+      "name": "baca PO Log",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const allRows = $input.all();\n\n// Cari nomor terbesar yang sudah ada\nconst existingNos = allRows\n  .map(r => parseInt(r.json['No']) || 0)\n  .filter(n => n > 0);\n\nconst lastNo = existingNos.length > 0 ? Math.max(...existingNos) : 0;\n\n// Assign nomor urut ke baris yang No-nya kosong\nlet counter = 0;\nreturn allRows\n  .filter(r => !r.json['No'] || r.json['No'] === '')\n  .map(row => {\n    counter++;\n    return {\n      json: {\n        noUrut: lastNo + counter,\n        rowNumber: row.json['row_number']\n      }\n    };\n  });"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        1024
+      ],
+      "id": "36e06164-81ac-447f-9cfc-a69ce76a3ae0",
+      "name": "Code in JavaScript2",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 385856500,
+          "mode": "list",
+          "cachedResultName": "PO Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=385856500"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "No": "={{ $json.noUrut }}",
+            "row_number": "={{ $json.rowNumber }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "No",
+              "displayName": "No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tanggal",
+              "displayName": "Tanggal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Item / Bahan",
+              "displayName": "Item / Bahan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Tipe",
+              "displayName": "Tipe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Qty Reorder",
+              "displayName": "Qty Reorder",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Vendor",
+              "displayName": "Vendor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Approved By",
+              "displayName": "Approved By",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1728,
+        1024
+      ],
+      "id": "6686aefa-3839-4201-89bf-3f118b186aae",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1528431978,
+          "mode": "list",
+          "cachedResultName": "Pending Order",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=1528431978"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        704,
+        1312
+      ],
+      "id": "e26dd8a6-bafc-464f-8d93-402bb8d5fc31",
+      "name": "baca Pending Order1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 385856500,
+          "mode": "list",
+          "cachedResultName": "PO Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=385856500"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Tanggal": "={{ $json.Tanggal }}",
+            "Item / Bahan": "={{ $json.Item }}",
+            "Qty Reorder": "={{ $json['Qty Reorder'] }}",
+            "Vendor": "={{ $json.Vendor }}",
+            "Approved By": "Manager",
+            "Tipe": "Reorder",
+            "Status": "Reject"
+          },
+          "matchingColumns": [
+            "PURCHASE ORDER LOG"
+          ],
+          "schema": [
+            {
+              "id": "No",
+              "displayName": "No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Tanggal",
+              "displayName": "Tanggal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Item / Bahan",
+              "displayName": "Item / Bahan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tipe",
+              "displayName": "Tipe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Qty Reorder",
+              "displayName": "Qty Reorder",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Vendor",
+              "displayName": "Vendor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Approved By",
+              "displayName": "Approved By",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        928,
+        1312
+      ],
+      "id": "78fe8d80-bef1-4e0a-b866-ac315a8f755a",
+      "name": "PO Log1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 385856500,
+          "mode": "list",
+          "cachedResultName": "PO Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=385856500"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1440,
+        1408
+      ],
+      "id": "f1073c93-e0b0-4c6a-8868-0440b0c57896",
+      "name": "baca PO Log1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const allRows = $input.all();\n\n// Cari nomor terbesar yang sudah ada\nconst existingNos = allRows\n  .map(r => parseInt(r.json['No']) || 0)\n  .filter(n => n > 0);\n\nconst lastNo = existingNos.length > 0 ? Math.max(...existingNos) : 0;\n\n// Assign nomor urut ke baris yang No-nya kosong\nlet counter = 0;\nreturn allRows\n  .filter(r => !r.json['No'] || r.json['No'] === '')\n  .map(row => {\n    counter++;\n    return {\n      json: {\n        noUrut: lastNo + counter,\n        rowNumber: row.json['row_number']\n      }\n    };\n  });"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1728,
+        1408
+      ],
+      "id": "c3dcd50c-531e-4105-a425-98a847408608",
+      "name": "Code in JavaScript3",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 385856500,
+          "mode": "list",
+          "cachedResultName": "PO Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=385856500"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "No": "={{ $json.noUrut }}",
+            "row_number": "={{ $json.rowNumber }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "No",
+              "displayName": "No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tanggal",
+              "displayName": "Tanggal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Item / Bahan",
+              "displayName": "Item / Bahan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Tipe",
+              "displayName": "Tipe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Qty Reorder",
+              "displayName": "Qty Reorder",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Vendor",
+              "displayName": "Vendor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Approved By",
+              "displayName": "Approved By",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1952,
+        1408
+      ],
+      "id": "6ec1f691-7e65-4299-82b8-51b61b4c2f95",
+      "name": "Update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "81e3c612-737f-4c2d-a9e9-4f7c51ff227c",
+              "leftValue": "={{ $json.message.text.toUpperCase() }}",
+              "rightValue": "REJECT",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        480,
+        1312
+      ],
+      "id": "adab9bc2-d446-43e7-8061-a6e2d5a36200",
+      "name": "If4"
+    },
+    {
+      "parameters": {
+        "chatId": "8162210700",
+        "text": "=❌ REORDER DITOLAK\n\nPermintaan reorder berikut telah dibatalkan:\n\n{{ $('PO Log1').all().map((item, idx) => \n`${idx+1}. ${item.json['Item / Bahan']} — ${item.json['Qty Reorder']} unit`\n).join('\\n') }}\n\nTanggal: {{ new Date().toISOString().split('T')[0] }} \nRejected by: Manager  ",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2176,
+        1408
+      ],
+      "id": "ff7ccd23-9f23-41e2-941e-e302873a6ad1",
+      "name": "Send a text message3",
+      "webhookId": "46a15686-891e-4102-b0de-820543939619",
+      "executeOnce": true,
+      "credentials": {
+        "telegramApi": {
+          "id": "ekmXeHh94l0XwcOZ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1064969814,
+          "mode": "list",
+          "cachedResultName": "Pending Overstock",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=1064969814"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Tanggal": "={{ new Date().toISOString().split('T')[0] }}",
+            "Item": "={{ $json.item }}",
+            "Tipe": "={{ $json.tipe }}",
+            "Qty Reorder": "={{ $json.qtyReorder }}",
+            "Vendor": "={{ $json.vendor }}",
+            "Status": "={{ $json.status }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "No",
+              "displayName": "No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tanggal",
+              "displayName": "Tanggal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Item",
+              "displayName": "Item",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tipe",
+              "displayName": "Tipe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Qty Reorder",
+              "displayName": "Qty Reorder",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Vendor",
+              "displayName": "Vendor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1952,
+        544
+      ],
+      "id": "211b1d5a-26c4-479b-a376-7a92889c3883",
+      "name": "simpan data ke Pending Sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json.data;\n\nreturn data.map(item => ({\n  json: {\n    tanggal: new Date().toISOString().split('T')[0],\n    item: item.item,\n    tipe: 'Overstock',\n    qtyReorder: '-',\n    vendor: '-',\n    status: 'Pending'\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1728,
+        544
+      ],
+      "id": "19398cf6-2baa-429a-ad1e-7d33f2945f9e",
+      "name": "Code in JavaScript4"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1064969814,
+          "mode": "list",
+          "cachedResultName": "Pending Overstock",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=1064969814"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        704,
+        1696
+      ],
+      "id": "2fe806cd-b699-46f2-9ff4-68f056f3cd28",
+      "name": "baca Pending Order2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 385856500,
+          "mode": "list",
+          "cachedResultName": "PO Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=385856500"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Tanggal": "={{ $json.Tanggal }}",
+            "Item / Bahan": "={{ $json.Item }}",
+            "Qty Reorder": "={{ $json['Qty Reorder'] }}",
+            "Vendor": "={{ $json.Vendor }}",
+            "Approved By": "Manager",
+            "Status": "Hold",
+            "Tipe": "Overstock"
+          },
+          "matchingColumns": [
+            "PURCHASE ORDER LOG"
+          ],
+          "schema": [
+            {
+              "id": "No",
+              "displayName": "No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Tanggal",
+              "displayName": "Tanggal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Item / Bahan",
+              "displayName": "Item / Bahan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tipe",
+              "displayName": "Tipe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Qty Reorder",
+              "displayName": "Qty Reorder",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Vendor",
+              "displayName": "Vendor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Approved By",
+              "displayName": "Approved By",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        928,
+        1696
+      ],
+      "id": "b53286a1-cd15-4cd9-bcaf-0e594ad3a4c0",
+      "name": "PO Log2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 385856500,
+          "mode": "list",
+          "cachedResultName": "PO Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=385856500"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1440,
+        1600
+      ],
+      "id": "bd70279f-c65d-400b-b4c7-9984fcf66502",
+      "name": "baca PO Log2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const allRows = $input.all();\n\n// Cari nomor terbesar yang sudah ada\nconst existingNos = allRows\n  .map(r => parseInt(r.json['No']) || 0)\n  .filter(n => n > 0);\n\nconst lastNo = existingNos.length > 0 ? Math.max(...existingNos) : 0;\n\n// Assign nomor urut ke baris yang No-nya kosong\nlet counter = 0;\nreturn allRows\n  .filter(r => !r.json['No'] || r.json['No'] === '')\n  .map(row => {\n    counter++;\n    return {\n      json: {\n        noUrut: lastNo + counter,\n        rowNumber: row.json['row_number']\n      }\n    };\n  });"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1728,
+        1600
+      ],
+      "id": "f6cc3699-9be7-4c00-ae96-030c3d6910b2",
+      "name": "Code in JavaScript5",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 385856500,
+          "mode": "list",
+          "cachedResultName": "PO Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=385856500"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "No": "={{ $json.noUrut }}",
+            "row_number": "={{ $json.rowNumber }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "No",
+              "displayName": "No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tanggal",
+              "displayName": "Tanggal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Item / Bahan",
+              "displayName": "Item / Bahan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Tipe",
+              "displayName": "Tipe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Qty Reorder",
+              "displayName": "Qty Reorder",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Vendor",
+              "displayName": "Vendor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Approved By",
+              "displayName": "Approved By",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1952,
+        1600
+      ],
+      "id": "3797fc9c-14fb-4e9e-aa9f-70c7010b493a",
+      "name": "Update row in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "81e3c612-737f-4c2d-a9e9-4f7c51ff227c",
+              "leftValue": "={{ $json.message.text.toUpperCase() }}",
+              "rightValue": "CONFIRM",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        480,
+        1696
+      ],
+      "id": "2e854542-a50c-4b8b-96e0-4867248331fe",
+      "name": "If5"
+    },
+    {
+      "parameters": {
+        "chatId": "8162210700",
+        "text": "=📝 OVERSTOCK DIKONFIRMASI\n\nStatus overstock berikut telah dicatat di PO Log:\n\n{{ $('baca Pending Order2').all().map((item, idx) => \n`${idx+1}. ${item.json['Item']} — Stok berlebih\\n   Pembelian ditahan sementara`\n).join('\\n\\n') }}\n\nTanggal: {{ new Date().toISOString().split('T')[0] }}\nDikonfirmasi oleh: Manager",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2176,
+        1600
+      ],
+      "id": "7d890fa9-c642-40ac-8819-3aacb063b3e1",
+      "name": "Send a text message4",
+      "webhookId": "46a15686-891e-4102-b0de-820543939619",
+      "executeOnce": true,
+      "credentials": {
+        "telegramApi": {
+          "id": "ekmXeHh94l0XwcOZ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1528431978,
+          "mode": "list",
+          "cachedResultName": "Pending Order",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=1528431978"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Tanggal": "={{ new Date().toISOString().split('T')[0] }}",
+            "Item": "={{ $json.item }}",
+            "Qty Reorder": "={{ $json.qtyReorder }}",
+            "Vendor": "={{ $json.vendor }}",
+            "Status": "=Pending",
+            "Tipe": "Reorder"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "No",
+              "displayName": "No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tanggal",
+              "displayName": "Tanggal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Item",
+              "displayName": "Item",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tipe",
+              "displayName": "Tipe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Qty Reorder",
+              "displayName": "Qty Reorder",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Vendor",
+              "displayName": "Vendor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1952,
+        160
+      ],
+      "id": "3a9f26da-5240-4e44-9d72-bfcc341f31d7",
+      "name": "simpan data ke Pending Order",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1528431978,
+          "mode": "list",
+          "cachedResultName": "Pending Order",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=1528431978"
+        },
+        "numberToDelete": 10
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        928,
+        1024
+      ],
+      "id": "20a96bec-8e29-4029-a1ae-cd6789eea37c",
+      "name": "Delete rows or columns from Pending Order",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1528431978,
+          "mode": "list",
+          "cachedResultName": "Pending Order",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=1528431978"
+        },
+        "numberToDelete": 10
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1152,
+        1408
+      ],
+      "id": "2048ef67-a2ac-4217-81c3-a284f8c32c3f",
+      "name": "Delete rows or columns from Pending Order1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1064969814,
+          "mode": "list",
+          "cachedResultName": "Pending Overstock",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=1064969814"
+        },
+        "numberToDelete": 10
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1152,
+        1600
+      ],
+      "id": "fc3791ad-76ec-4590-9e11-a25db79a795e",
+      "name": "Delete rows or columns from Pending Overstock",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1064969814,
+          "mode": "list",
+          "cachedResultName": "Pending Overstock",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=1064969814"
+        },
+        "numberToDelete": 10
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        928,
+        832
+      ],
+      "id": "aff5ca2a-8e9d-40d3-8f68-29d613a00fa2",
+      "name": "Delete rows or columns from Pending Overstock1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1064969814,
+          "mode": "list",
+          "cachedResultName": "Pending Overstock",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=1064969814"
+        },
+        "numberToDelete": 10
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1152,
+        1216
+      ],
+      "id": "a9a0e15b-7b33-4ec9-a33a-5801f5357ce8",
+      "name": "Delete rows or columns from Pending Overstock2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc",
+          "mode": "list",
+          "cachedResultName": "Inventory_Automation_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1528431978,
+          "mode": "list",
+          "cachedResultName": "Pending Order",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Y7H0xUUio6-Wi_i1V9NpBc9L5f-QlYi790iIjqH1Byc/edit#gid=1528431978"
+        },
+        "numberToDelete": 10
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1152,
+        1792
+      ],
+      "id": "1e42e854-e1a5-469f-bbf7-d525a0c00c12",
+      "name": "Delete rows or columns from Pending Order2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "B35TN0O0mS7XWnfv",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Aggregate1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "baca inventory",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "baca vendor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "baca inventory": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "baca vendor": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "code": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message2": {
+      "main": [
+        []
+      ]
+    },
+    "Aggregate1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code in JavaScript4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "baca Pending Order",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If4",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "simpan data ke Pending Order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "baca Pending Order": {
+      "main": [
+        [
+          {
+            "node": "PO Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PO Log": {
+      "main": [
+        [
+          {
+            "node": "Delete rows or columns from Pending Order",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Delete rows or columns from Pending Overstock1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "baca PO Log": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "baca Pending Order1": {
+      "main": [
+        [
+          {
+            "node": "PO Log1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PO Log1": {
+      "main": [
+        [
+          {
+            "node": "Delete rows or columns from Pending Order1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Delete rows or columns from Pending Overstock2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "baca PO Log1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript3": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If4": {
+      "main": [
+        [
+          {
+            "node": "baca Pending Order1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript4": {
+      "main": [
+        [
+          {
+            "node": "simpan data ke Pending Sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "baca Pending Order2": {
+      "main": [
+        [
+          {
+            "node": "PO Log2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PO Log2": {
+      "main": [
+        [
+          {
+            "node": "Delete rows or columns from Pending Overstock",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Delete rows or columns from Pending Order2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "baca PO Log2": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript5": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Send a text message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If5": {
+      "main": [
+        [
+          {
+            "node": "baca Pending Order2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete rows or columns from Pending Order": {
+      "main": [
+        [
+          {
+            "node": "baca PO Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete rows or columns from Pending Order1": {
+      "main": [
+        [
+          {
+            "node": "baca PO Log1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete rows or columns from Pending Overstock": {
+      "main": [
+        [
+          {
+            "node": "baca PO Log2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "9aa58c28-b9e3-42ea-b2ce-833447108418",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "66e9b67e4fd3b409428dbdc76bce4e38eaef201ab375063a47c390f614bcef12"
+  },
+  "nodeGroups": [],
+  "id": "zOgao2FUpErypfn4",
+  "tags": []
+}
